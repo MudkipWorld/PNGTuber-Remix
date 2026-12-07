@@ -95,22 +95,20 @@ func follow_calculation(_delta = 0.0):
 		mouse_coords = get_mouse_coords(main_marker, 0)
 	return mouse_coords
 
-func get_mouse_coords(main_marker, screen) -> Vector2:
-	var coord : Vector2 = Vector2.ZERO
+func get_mouse_coords(main_marker : Monitor, screen : int) -> Vector2:
+	var m : Vector2 = GlobInput.mouse_coords
+	
 	if actor.get_value("use_object_pos"):
-		var offset = Vector2(main_marker.get_cached_screen_position(screen))
-		coord = (actor.get_local_mouse_position() - offset)  / Global.camera.zoom.clampf(0.001, 10.0)
+		var screen_offset : Vector2 = Vector2(main_marker.get_cached_screen_position(screen))
+		var screen_mouse = m
+		var embedder_mouse = screen_mouse - Vector2(Settings.window_position) - screen_offset
+		var viewport_mouse = (get_viewport().get_screen_transform().affine_inverse() * get_viewport().get_final_transform().affine_inverse()) * embedder_mouse
+		var offset_object : Node2D = actor.get_node('%Origin')
+		var global = offset_object.get_canvas_transform().affine_inverse() * viewport_mouse
+		return (offset_object.get_global_transform().affine_inverse() * global)
 	else:
-		var viewport_size = actor.get_viewport().size
-		var origin = actor.get_global_transform_with_canvas().origin
-		var x_per = 1.0 - origin.x/float(viewport_size.x)
-		var y_per = 1.0 - origin.y/float(viewport_size.y)
-		var display_size : Vector2 = main_marker.get_screen_size()
-		var offset = Vector2(display_size.x * x_per, display_size.y * y_per)
-		var mouse_pos = Vector2(DisplayServer.mouse_get_position()) - Vector2(main_marker.get_cached_screen_position(screen))
-		coord = Vector2(mouse_pos - display_size) + offset
-
-	return coord
+		var display_size = main_marker.get_screen_size() * 0.5
+		return m - display_size
 
 func update_controller_inputs() -> void:
 	axis_left = Input.get_vector("ControllerLeft", "ControllerRight", "ControllerUp", "ControllerDown")

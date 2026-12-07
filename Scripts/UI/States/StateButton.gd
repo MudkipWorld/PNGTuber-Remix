@@ -64,7 +64,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	
 	if input_key != "Null" or input_key != "":
-		if GlobInput.is_action_just_pressed(input_key):
+		if GlobInput.global_input.is_action_just_pressed(input_key):
 			select_state()
 			Global.get_sprite_states(state)
 

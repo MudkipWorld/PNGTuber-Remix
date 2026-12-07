@@ -53,9 +53,9 @@ func _ready() -> void:
 	update_polar_from_position()
 
 func _process(_delta: float) -> void:
-	if GlobInput.is_action_just_pressed('throwing'):
+	if GlobInput.global_input.is_action_just_pressed('throwing'):
 		throw_item()
-	if GlobInput.is_action_just_pressed("throwing_pause"):
+	if GlobInput.global_input.is_action_just_pressed("throwing_pause"):
 		toggle_pause()
 	_update_position()
 

@@ -12,21 +12,21 @@ func update_cycles(settings_dict = Global.settings_dict):
 		var backward = cycle.get("backward", null)
 
 		if toggle != null:
-			if cycle.toggle is InputEventKey and GlobInput.is_key_just_pressed(cycle.toggle.keycode):
+			if cycle.toggle is InputEventKey and GlobInput.global_input.is_key_just_pressed(cycle.toggle.keycode):
 				toggle_cycle(cycle)
-			elif cycle.toggle is InputEventMouseButton and GlobInput.is_mouse_just_pressed(cycle.toggle.button_index):
+			elif cycle.toggle is InputEventMouseButton and GlobInput.global_input.is_mouse_just_pressed(cycle.toggle.button_index):
 				toggle_cycle(cycle)
 
 		if forward != null:
-			if cycle.forward is InputEventKey and GlobInput.is_key_just_pressed(cycle.forward.keycode):
+			if cycle.forward is InputEventKey and GlobInput.global_input.is_key_just_pressed(cycle.forward.keycode):
 				toggle_forward(cycle)
-			elif cycle.forward is InputEventMouseButton and GlobInput.is_mouse_just_pressed(cycle.forward.button_index):
+			elif cycle.forward is InputEventMouseButton and GlobInput.global_input.is_mouse_just_pressed(cycle.forward.button_index):
 				toggle_forward(cycle)
 
 		if backward != null:
-			if cycle.backward is InputEventKey and GlobInput.is_key_just_pressed(cycle.backward.keycode):
+			if cycle.backward is InputEventKey and GlobInput.global_input.is_key_just_pressed(cycle.backward.keycode):
 				toggle_backward(cycle)
-			elif cycle.backward is InputEventMouseButton and GlobInput.is_mouse_just_pressed(cycle.backward.button_index):
+			elif cycle.backward is InputEventMouseButton and GlobInput.global_input.is_mouse_just_pressed(cycle.backward.button_index):
 				toggle_backward(cycle)
 
 func toggle_cycle(cycle):

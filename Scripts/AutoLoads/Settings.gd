@@ -65,6 +65,11 @@ const SAVED_LAYOUT_PATH := "user://layout.tres"
 var save_location = ""
 var autosave_location = ""
 var websocket_api = ""
+var window_position : Vector2 = Vector2(-1, -1)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_POSITION_CHANGED or what == NOTIFICATION_WM_SIZE_CHANGED:
+		window_position = DisplayServer.window_get_position()
 
 func _enter_tree() -> void:
 	save_location = path_helper(get_writable_base_dir(), "/Preferences.pRDat")
@@ -144,6 +149,7 @@ func _ready():
 				get_window().borderless = true
 			get_window().always_on_top = theme_settings.always_on_top
 			get_window().position = theme_settings.screen_pos
+			window_position = theme_settings.screen_pos
 			
 			update_tracking_backend()
 		load_file.close()
@@ -197,33 +203,33 @@ func update_tracking_backend():
 	match theme_settings.backend_type:
 		"windows":
 			if OS.has_feature("windows"):
-				GlobInput.backend = "windows"
+				GlobInput.global_input.backend = "windows"
 			else:
 				set_backed_default()
 		"x11":
 			if OS.has_feature("linux"):
-				GlobInput.backend = "x11"
+				GlobInput.global_input.backend = "x11"
 			else:
 				set_backed_default()
 		"macos":
 			if OS.has_feature("macos"):
-				GlobInput.backend = "macos"
+				GlobInput.global_input.backend = "macos"
 			else:
 				set_backed_default()
 		"dummy":
-			GlobInput.backend = "dummy"
+			GlobInput.global_input.backend = "dummy"
 		_:
 			set_backed_default()
 
 func set_backed_default():
 	if OS.has_feature("windows"):
-		GlobInput.backend = "windows"
+		GlobInput.global_input.backend = "windows"
 	elif OS.has_feature("linux"):
-		GlobInput.backend = "x11"
+		GlobInput.global_input.backend = "x11"
 	elif OS.has_feature("macos"):
-		GlobInput.backend = "macos"
+		GlobInput.global_input.backend = "macos"
 	else:
-		GlobInput.backend = "dummy"
+		GlobInput.global_input.backend = "dummy"
 
 func lipsync_set_up():
 	var parent_path = Util.get_parent_path(save_location);
@@ -244,6 +250,7 @@ func scale_window():
 func window_size_changed():
 	Settings.theme_settings.screen_size = get_window().size
 	Settings.theme_settings.screen_pos = get_window().position
+	window_position = get_window().position
 	if get_window().mode == get_window().MODE_MAXIMIZED:
 		Settings.theme_settings.screen_window = 1
 	elif get_window().mode == get_window().MODE_MINIMIZED:

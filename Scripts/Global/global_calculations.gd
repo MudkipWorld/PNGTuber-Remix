@@ -34,13 +34,13 @@ static func some_keyboard_calc_wasd(type_name: String = "follow_type", actor: No
 	if actor.get_value(type_name) in [3, 4, 5]:
 		var ws: Vector2 = Vector2.ZERO
 		var ad: Vector2 = Vector2.ZERO
-		if GlobInput.is_action_pressed("KeyMovementW"):
+		if GlobInput.global_input.is_action_pressed("KeyMovementW"):
 			ws.y = 1.0
-		if GlobInput.is_action_pressed("KeyMovementS"):
+		if GlobInput.global_input.is_action_pressed("KeyMovementS"):
 			ws.x = 1.0
-		if GlobInput.is_action_pressed("KeyMovementA"):
+		if GlobInput.global_input.is_action_pressed("KeyMovementA"):
 			ad.y = 1.0
-		if GlobInput.is_action_pressed("KeyMovementD"):
+		if GlobInput.global_input.is_action_pressed("KeyMovementD"):
 			ad.x = 1.0
 
 		if actor.get_value(type_name) == 3:
@@ -53,13 +53,13 @@ static func some_keyboard_calc_wasd(type_name: String = "follow_type", actor: No
 	elif actor.get_value(type_name) in [6, 7, 8]:
 		var ws: Vector2 = Vector2.ZERO
 		var ad: Vector2 = Vector2.ZERO
-		if GlobInput.is_action_pressed("Up"):
+		if GlobInput.global_input.is_action_pressed("Up"):
 			ws.y = 1.0
-		if GlobInput.is_action_pressed("Down"):
+		if GlobInput.global_input.is_action_pressed("Down"):
 			ws.x = 1.0
-		if GlobInput.is_action_pressed("Left"):
+		if GlobInput.global_input.is_action_pressed("Left"):
 			ad.y = 1.0
-		if GlobInput.is_action_pressed("Right"):
+		if GlobInput.global_input.is_action_pressed("Right"):
 			ad.x = 1.0
 
 		if actor.get_value(type_name) == 6:
@@ -83,13 +83,13 @@ static func some_keyboard_custom() -> Vector2:
 	var left : float = 0.0
 	var right : float = 0.0
 
-	if GlobInput.is_action_pressed(action_up):
+	if GlobInput.global_input.is_action_pressed(action_up):
 		up = 1.0
-	if GlobInput.is_action_pressed(action_down):
+	if GlobInput.global_input.is_action_pressed(action_down):
 		down = 1.0
-	if GlobInput.is_action_pressed(action_left):
+	if GlobInput.global_input.is_action_pressed(action_left):
 		left = 1.0
-	if GlobInput.is_action_pressed(action_right):
+	if GlobInput.global_input.is_action_pressed(action_right):
 		right = 1.0
 	
 	var final_vector : Vector2 = Vector2(right - left , down - up)

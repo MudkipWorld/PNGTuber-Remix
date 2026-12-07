@@ -5,7 +5,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.1).timeout
 	#init_switch_session()
 	auto_load_model()
-	GlobInput.start_hook()
+	GlobInput.global_input.start_hook('')
 	Settings.update_tracking_backend()
 
 func init_switch_session():
@@ -23,7 +23,7 @@ func auto_load_model():
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		GlobInput.stop_hook()
+		GlobInput.global_input.stop_hook()
 		get_tree().quit()
 		OS.kill(OS.get_process_id())
 
